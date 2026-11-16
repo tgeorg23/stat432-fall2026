@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Homework 12</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f7f7f7; }
+    .page { max-width: 920px; margin: 24px auto; background: white; padding: 28px 36px 20px; box-shadow: 0 0 8px rgba(0,0,0,.08); }
+    h1 { font-size: 22px; margin-top: 0; }
+    h2 { font-size: 18px; margin-top: 22px; }
+    p { font-size: 14px; line-height: 1.45; }
+    .small { font-size: 12px; }
+    .figure { text-align: center; margin: 18px 0 14px; }
+    table { border-collapse: collapse; margin: 16px 0; font-size: 12px; }
+    th, td { border: 1px solid #666; padding: 5px 8px; text-align: center; }
+    pre { white-space: pre-wrap; background: #f1f1f1; padding: 14px; border-radius: 6px; font-size: 12px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Homework 12: one-page clustering report</h1>
+
+    <p>I compared K-means, hierarchical clustering, and spectral clustering on the 38 Golub samples using all 3,051 standardized gene-expression features. For each method, I tuned the number of clusters over 2 through 6 and used silhouette width as the main selection criterion. Hierarchical clustering with Ward linkage and 2 clusters had the highest silhouette score (0.090), compared with K-means (0.084) and spectral clustering (0.078), so it was selected for the final report.</p>
+
+    <div class="figure">
+<svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PCA projection of Golub samples by selected cluster">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g font-family="Arial, sans-serif" font-size="12">
+    <text x="340.0" y="24" text-anchor="middle" font-size="16" font-weight="bold">Golub gene-expression clustering (selected method: hierarchical Ward, k=2)</text>
+    <text x="28" y="408">PC1</text>
+    <text x="626" y="38" text-anchor="end">PC2</text>
+    <line x1="28" y1="392" x2="652" y2="392" stroke="black"/>
+    <line x1="28" y1="28" x2="28" y2="392" stroke="black"/>
+    <text x="83" y="408" fill="#1f77b4" font-weight="bold">Cluster 1</text>
+    <text x="188" y="408" fill="#ff7f0e" font-weight="bold">Cluster 2</text>
+    <g><circle cx="344.05" cy="93.83" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="310.39" cy="245.15" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="364.74" cy="65.18" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="332.38" cy="94.37" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="87.71" cy="234.68" r="4.5" fill="#ff7f0e" stroke="black" stroke-width="0.6"/><circle cx="378.20" cy="97.25" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="415.76" cy="74.72" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="489.17" cy="52.39" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="253.68" cy="152.06" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="332.61" cy="175.96" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="254.76" cy="194.95" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="414.70" cy="245.35" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="92.35" cy="209.97" r="4.5" fill="#ff7f0e" stroke="black" stroke-width="0.6"/><circle cx="240.86" cy="162.11" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="66.37" cy="212.47" r="4.5" fill="#ff7f0e" stroke="black" stroke-width="0.6"/><circle cx="222.49" cy="130.93" r="4.5" fill="#ff7f0e" stroke="black" stroke-width="0.6"/><circle cx="251.60" cy="157.89" r="4.5" fill="#ff7f0e" stroke="black" stroke-width="0.6"/><circle cx="324.68" cy="179.81" r="4.5" fill="#ff7f0e" stroke="black" stroke-width="0.6"/><circle cx="249.11" cy="192.77" r="4.5" fill="#ff7f0e" stroke="black" stroke-width="0.6"/><circle cx="28.00" cy="229.62" r="4.5" fill="#ff7f0e" stroke="black" stroke-width="0.6"/><circle cx="41.22" cy="280.59" r="4.5" fill="#ff7f0e" stroke="black" stroke-width="0.6"/><circle cx="444.95" cy="164.31" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="382.81" cy="86.81" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="153.05" cy="149.94" r="4.5" fill="#ff7f0e" stroke="black" stroke-width="0.6"/><circle cx="399.45" cy="217.00" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="275.93" cy="170.84" r="4.5" fill="#ff7f0e" stroke="black" stroke-width="0.6"/><circle cx="498.87" cy="28.00" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="484.85" cy="251.08" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="324.17" cy="392.00" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="455.99" cy="352.40" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="477.73" cy="201.54" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="487.83" cy="201.14" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="652.00" cy="250.48" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="489.01" cy="190.72" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="519.87" cy="130.86" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="517.70" cy="309.51" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="553.88" cy="340.97" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/><circle cx="526.09" cy="255.13" r="4.5" fill="#1f77b4" stroke="black" stroke-width="0.6"/></g>
+  </g>
+</svg>
+</div>
+
+    <p>The selected solution is a two-cluster partition of the gene-expression data shown in PCA space. The plot is only a visualization aid; clustering itself was performed in the full 3,051-dimensional gene space. The cluster sizes are 27 and 11 samples. Using the known leukemia labels only after fitting, the assignment is not a clean ALL/AML split: all 11 AML samples fall into one cluster together with 16 ALL samples, while the remaining 11 ALL samples form the other cluster. That indicates a strong but incomplete expression signal related to disease state, plus important heterogeneity within ALL. Because the silhouette is modest (0.09), the data are overlapping rather than neatly separated, so the clustering should be treated as exploratory rather than definitive.</p>
+
+    <h2>Appendix: complete skill definition</h2>
+    <pre>---
+name: clustering-report
+description: Select a clustering method for a tabular dataset, compare several algorithms, and write a one-page report. Invoke manually with the dataset and feature columns only.
+disable-model-invocation: true
+---
+
+# Clustering report
+
+Run only when explicitly invoked. Use only the data and columns the user supplies; do not invent variables or use labels during fitting.
+
+1. Standardize all numeric features unless the user explicitly requests otherwise.
+2. Try at least three clustering methods: K-means, hierarchical clustering, and spectral clustering. For each method, evaluate a small grid of cluster counts such as 2 through 6.
+3. Compare methods with silhouette score as the main metric and Calinski-Harabasz or a similar separation measure as a secondary check. Prefer the simplest interpretable solution with the clearest separation.
+4. Use PCA or another low-dimensional embedding only for visualization; the embedding itself is not the clustering method.
+5. Briefly mention the other methods considered in the final report to justify the choice, but present clustering results from only the single selected method.
+6. Keep the final report to one printed page with all text, figures, and tables included. Summarize the data, methods, final model choice, interpretation, and limitations in a concise format.
+7. If labels are available, use them only after fitting to interpret the clusters, not to train or choose the clusters.
+8. State the main findings and the key limitations, including sensitivity to preprocessing, cluster count, and sample size.</pre>
+  </div>
+</body>
+</html>
